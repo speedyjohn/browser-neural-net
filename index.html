@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c5cbd1" />
+    <title>Browser Neural Net</title>
+    <meta
+      name="description"
+      content="A small neural network learns to read handwritten digits in your browser, and you can see every neuron."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23e6eaee' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23030b12' d='M4 2h8v4h-2v8H6v-4h2V6H4z'/%3E%3Cpath fill='%238b0056' d='M2 8h4v4H2z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Browser Neural Net</h1>
+      <p>It learns to read digits while you watch</p>
+      <button id="restart" type="button">Start over</button>
+    </header>
+
+    <main>
+      <canvas id="wires" aria-hidden="true"></canvas>
+      <section id="paper">
+        <h2>Draw a digit</h2>
+        <p id="legend"><i></i>for <i></i>against</p>
+        <canvas id="pad" role="img" aria-label="The digit on the paper, draw here"></canvas>
+        <div id="under">
+          <p id="shown">Loading the digits</p>
+          <button id="clear" type="button" hidden>Clear</button>
+          <div id="teach" role="group" aria-label="Teach it what you drew" hidden></div>
+        </div>
+      </section>
+      <section id="layer">
+        <h2>Hidden neurons</h2>
+        <fieldset id="size">
+          <legend>Number of hidden neurons</legend>
+          <label><input type="radio" name="size" value="4" />4</label>
+          <label><input type="radio" name="size" value="8" />8</label>
+          <label><input type="radio" name="size" value="16" checked />16</label>
+          <label><input type="radio" name="size" value="32" />32</label>
+        </fieldset>
+        <div id="hidden"></div>
+      </section>
+      <section id="verdict">
+        <h2 id="says">Answers</h2>
+        <div id="answers"></div>
+      </section>
+    </main>
+
+    <footer>
+      <section id="learning" aria-label="Learning">
+        <p id="score"><output>0.0%</output> <span>of 1,000 new digits right</span></p>
+        <p id="seen"></p>
+        <div class="group">
+          <button id="pause" type="button" class="primary">Pause</button>
+          <fieldset id="speed">
+            <legend>Speed</legend>
+            <label><input type="radio" name="speed" value="single" />One by one</label>
+            <label><input type="radio" name="speed" value="normal" checked />Normal</label>
+            <label><input type="radio" name="speed" value="fast" />Fast</label>
+          </fieldset>
+        </div>
+      </section>
+      <canvas id="curve" role="img" aria-label="Share of right answers while it learns"></canvas>
+      <section id="detail">
+        <canvas id="portrait" width="14" height="14" hidden></canvas>
+        <div id="about">
+          <h2></h2>
+          <p></p>
+        </div>
+        <div class="group">
+          <button id="switch" type="button" hidden>Switch off</button>
+          <button id="close" type="button" hidden>Close</button>
+        </div>
+        <div id="slots"></div>
+      </section>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
