@@ -512,6 +512,7 @@ footer {
   }
 
   #under {
+    position: relative;
     align-content: end;
     align-self: end;
   }
@@ -525,8 +526,12 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  #teach button:last-child {
-    grid-column: 2;
+  /* Clear shares the last row with the 9, so the page doesn't move when the buttons appear. */
+  #under:has(#teach:not([hidden])) #clear {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: calc((100% - 4px) * 2 / 3);
   }
 
   #layer {
